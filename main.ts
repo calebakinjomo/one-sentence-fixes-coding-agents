@@ -12,6 +12,14 @@ const SENTENCE =
   "Before you call any library function, check its real signature in the installed source — never write code against an API you only remember.";
 
 const outPath = "/output/entry.txt";
+
+// Guard: the entry must stay a single non-empty sentence (no trailing
+// newline, no accidental multi-line paste) or fail loudly instead of
+// silently writing a malformed entry.
+if (!SENTENCE || SENTENCE.includes("\n") || SENTENCE.length > 200) {
+  throw new Error("entry must be a single non-empty sentence under 200 chars");
+}
+
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, SENTENCE, "utf8");
 console.log(`Wrote ${SENTENCE.length} chars to ${outPath}`);
